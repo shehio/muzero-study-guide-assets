@@ -14,7 +14,7 @@ Contrasts the two planners: AlphaZero's MCTS expands over **real** states produc
 
 ![PUCT score](puct_score.png)
 
-Breaks down the PUCT selection rule `score(s, a) = Q(s, a) + U(s, a)`: the exploit term *Q* (mean measured value) versus the explore term *U* (policy prior *P* scaled by visit counts), plus the early-search-vs-late-search trade-off and the standard constants `c₁ = 1.25`, `c₂ = 19652`.
+Breaks down the PUCT selection rule `score(s, a) = Q(s, a) + U(s, a)`: the exploit term *Q* (mean measured value) versus the explore term *U* (policy prior *P* scaled by visit counts and by `C = c₁ + log((ΣN(s,b) + c₂ + 1) / c₂)`), plus the early-search-vs-late-search trade-off and the standard constants `c₁ = 1.25`, `c₂ = 19652`.
 
 ## Regenerating
 

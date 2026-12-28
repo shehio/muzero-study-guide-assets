@@ -32,7 +32,7 @@ box(ax, 0.3, 2.35, 4.5, 1.6,
     "Q(s, a)  —  EXPLOIT\n\nmean value actually measured\nunder this action so far.\nHigher Q  →  more attractive.",
     LGREEN, GREEN, fs=12.5, tc=GREEN)
 box(ax, 6.2, 2.35, 4.5, 1.6,
-    "U(s, a)  —  EXPLORE\n\nP(s,a) ·  √ΣN(s,b) / (1+N(s,a))\n\nbig for rarely-tried actions;\nshrinks as N(s,a) grows.",
+    "U(s, a)  —  EXPLORE\n\nP(s,a) ·  √ΣN(s,b) / (1+N(s,a))  ·  C\n\nbig for rarely-tried actions;\nshrinks as N(s,a) grows.",
     LBLUE, BLUE, fs=12.5, tc=BLUE)
 ax.text(8.45, 2.0, "P(s,a) = prior from the policy head f", ha="center", va="top", fontsize=10.5, color=GREY, style="italic")
 ax.text(2.55, 2.0, "(what the search has learned)", ha="center", va="top", fontsize=10.5, color=GREY, style="italic")
@@ -42,7 +42,7 @@ ax.text(1.2, 1.5, "early in search", ha="left", va="bottom", fontsize=11, color=
 ax.text(1.2, 0.9, "trust the prior  P", ha="left", va="top", fontsize=10.5, color=BLUE)
 ax.text(9.8, 1.5, "later", ha="right", va="bottom", fontsize=11, color=GREEN, weight="bold")
 ax.text(9.8, 0.9, "trust the measured value  Q", ha="right", va="top", fontsize=10.5, color=GREEN)
-ax.text(5.5, 0.35, "constants set the exploration scale:  c₁ = 1.25,  c₂ = 19652",
+ax.text(5.5, 0.35, "exploration scale:  C = c₁ + log((ΣN(s,b) + c₂ + 1) / c₂),   c₁ = 1.25,  c₂ = 19652",
         ha="center", va="bottom", fontsize=10, color=GREY)
 fig.savefig(OUT / "puct_score.png", dpi=150, bbox_inches="tight", pad_inches=0.35, facecolor="white"); plt.close(fig)
 
